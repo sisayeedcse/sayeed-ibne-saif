@@ -28,7 +28,7 @@ export const activities: Activity[] = [
     tags: ["Volunteering", "IEEE", "Conference", "AI/ML", "Research"],
     photos: [
       { src: "/activities/iconeect-team.jpg", position: "center 62%" },
-      { src: "/activities/iconeect-award.png" },
+      { src: "/activities/iconeect-award.webp", position: "center 20%" },
     ],
   },
   {
@@ -88,17 +88,17 @@ export const activities: Activity[] = [
   },
   {
     slug: "ieee-aiml-bootcamp",
-    title: "Organizer & participant — IEEE AI/ML Bootcamp",
+    title: "Organizer & participant — 8-Session IEEE AI/ML Bootcamp",
     organization: "IEEE Computer Society · Premier University",
     period: "2025",
     summary:
-      "Helped organize and participated in an intensive AI/ML bootcamp — foundations through applied workshops.",
+      "Helped organize and completed an intensive 8-session AI/ML bootcamp — foundations through applied workshops.",
     detail:
-      "The AI/ML bootcamp ran as a multi-week program covering foundational machine learning through applied workshop and project sessions. Organizing meant curating the syllabus, arranging facilitators and coordinating logistics; participating meant completing the track end to end.",
+      "The 8-session AI/ML bootcamp ran as a structured multi-week program covering foundational machine learning through applied workshops and project sessions. Organizing meant curating the syllabus, arranging facilitators and coordinating logistics; participating meant completing the track end to end.",
     outcome:
       "Both sides of technical education — building a program and proving the material — for an IEEE-sanctioned bootcamp.",
     tags: ["AI/ML", "Bootcamp", "Organization", "IEEE"],
-    photos: [{ src: "/activities/bootcamp.png", position: "center 45%" }],
+    photos: [{ src: "/activities/bootcamp.webp", position: "center 45%" }],
   },
   {
     slug: "ieee-webinars-workshops",
@@ -112,7 +112,7 @@ export const activities: Activity[] = [
     outcome:
       "Consistent program-running experience for an IEEE student chapter's technical track.",
     tags: ["Webinars", "Workshops", "Community", "IEEE"],
-    photos: [{ src: "/activities/webinar.png", position: "center 60%" }],
+    photos: [{ src: "/activities/webinar.webp", position: "center 60%" }],
   },
   {
     slug: "student-tech-initiatives",
@@ -122,11 +122,11 @@ export const activities: Activity[] = [
     summary:
       "Coordinated student-led technology education programs building technical skills and community.",
     detail:
-      "Beyond the official calendar, the chapter coordinated student-led initiatives — peer-taught technical sessions, collaboration with other engineering communities, and programs designed to connect students with professional engineering bodies.",
+      "Beyond the official calendar, the chapter coordinated student-led initiatives — peer-taught technical sessions, collaboration with other engineering communities, and programs designed to connect students with professional engineering bodies, culminating in the IEEE Computer Society BPC 2026 funded project (USD 5,400 — Empowering Khagrachari Youth through Technology and Digital Skills).",
     outcome:
-      "A student-community track record that led directly to the 2026 Chairperson role.",
-    tags: ["Leadership", "Collaboration", "Student Programs"],
-    photos: [{ src: "/activities/workshop.png", position: "center 40%" }],
+      "A student-community track record that led directly to the 2026 Chairperson role and IEEE CS BPC 2026 grant execution.",
+    tags: ["Leadership", "Collaboration", "Student Programs", "IEEE CS BPC"],
+    photos: [{ src: "/activities/workshop.webp", position: "center 40%" }],
   },
 ];
 

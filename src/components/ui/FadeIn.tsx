@@ -1,20 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 interface FadeInProps {
   children: React.ReactNode;
   className?: string;
-  delay?: number;   // ms
+  delay?: number; // ms
   direction?: "up" | "left" | "none";
   once?: boolean;
 }
 
 /**
- * Lightweight intersection-observer fade-in wrapper.
- * Uses CSS transitions — no JavaScript animation loop.
- * Respects prefers-reduced-motion automatically via globals.css.
+ * Progressive-enhancement intersection-observer fade-in wrapper.
+ * - Renders visible (opacity: 1) during SSR, print, reduced motion, and for crawlers.
+ * - Only defers elements genuinely below the fold on interactive browsers.
+ * - Hardened against fast scrolling, tall mobile blocks, and stalled observers
+ *   via threshold: 0, scroll fallback checks, and a failsafe visibility timer.
  */
 export default function FadeIn({
   children,
@@ -24,26 +26,75 @@ export default function FadeIn({
   once = true,
 }: FadeInProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || typeof IntersectionObserver === "undefined") {
+      el.dataset.fade = "visible";
+      return;
+    }
+
+    // If already visible in or above the viewport on mount, never hide it.
+    const initialRect = el.getBoundingClientRect();
+    if (initialRect.top < window.innerHeight * 0.98) {
+      el.dataset.fade = "visible";
+      return;
+    }
+
+    el.dataset.fade = "pending";
+
+    let revealed = false;
+    const reveal = () => {
+      if (revealed && once) return;
+      revealed = true;
+      el.dataset.fade = "visible";
+    };
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          reveal();
           if (once) observer.disconnect();
         } else if (!once) {
-          setVisible(false);
+          revealed = false;
+          el.dataset.fade = "pending";
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0, rootMargin: "0px 0px 40px 0px" }
     );
 
+    const onScroll = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 60) {
+        reveal();
+        if (once) {
+          observer.disconnect();
+          window.removeEventListener("scroll", onScroll);
+        }
+      }
+    };
+
     observer.observe(el);
-    return () => observer.disconnect();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    // Failsafe so below-the-fold sections can never remain stuck invisible
+    // (e.g. headless full-page captures or interrupted scroll events).
+    const fallbackTimer = window.setTimeout(() => {
+      reveal();
+      if (once) {
+        observer.disconnect();
+        window.removeEventListener("scroll", onScroll);
+      }
+    }, 2400);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(fallbackTimer);
+    };
   }, [once]);
 
   const initialTransform =
@@ -56,13 +107,13 @@ export default function FadeIn({
   return (
     <div
       ref={ref}
-      className={cn(className)}
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? "none" : initialTransform,
-        transition: `opacity 0.55s ease ${delay}ms, transform 0.55s ease ${delay}ms`,
-        willChange: "opacity, transform",
-      }}
+      className={cn("fade-in", className)}
+      style={
+        {
+          "--fade-delay": `${delay}ms`,
+          "--fade-transform": initialTransform,
+        } as React.CSSProperties
+      }
     >
       {children}
     </div>

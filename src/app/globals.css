@@ -173,7 +173,26 @@ body {
 }
 
 /* ─────────────────────────────────────────────
-   Reduced motion
+   FadeIn progressive reveal & print safety
+   ───────────────────────────────────────────── */
+.fade-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.55s ease var(--fade-delay, 0ms),
+    transform 0.55s ease var(--fade-delay, 0ms);
+}
+.fade-in[data-fade="pending"] {
+  opacity: 0;
+  transform: var(--fade-transform, translateY(18px));
+  will-change: opacity, transform;
+}
+.fade-in[data-fade="visible"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ─────────────────────────────────────────────
+   Reduced motion & Print safety
    ───────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -182,4 +201,20 @@ body {
     transition-duration: 0.01ms !important;
   }
   html { scroll-behavior: auto; }
+  .fade-in,
+  .fade-in[data-fade="pending"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  .fade-in,
+  .fade-in[data-fade="pending"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .cursor-spotlight {
+    display: none !important;
+  }
 }

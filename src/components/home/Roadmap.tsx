@@ -3,6 +3,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import FadeIn from "@/components/ui/FadeIn";
 import Tag from "@/components/ui/Tag";
 import { IsoSteps } from "@/components/ui/Schematics";
+import { cn } from "@/lib/utils";
 
 export default function Roadmap() {
   return (
@@ -19,11 +20,18 @@ export default function Roadmap() {
         </FadeIn>
 
         <FadeIn delay={80}>
-          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border border-line bg-surface divide-y sm:divide-y lg:divide-y-0 lg:divide-x divide-line lg:grid-cols-none">
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px border border-line bg-line">
             {cloudJourney.map((step, i) => {
               const status = journeyStatusConfig[step.status];
+              const isLast = i === cloudJourney.length - 1;
               return (
-                <li key={step.id} className={`p-6 ${i === 0 ? "" : ""}`}>
+                <li
+                  key={step.id}
+                  className={cn(
+                    "bg-surface p-6 flex flex-col",
+                    isLast && "sm:col-span-2 lg:col-span-1"
+                  )}
+                >
                   <div className="flex items-center justify-between mb-4">
                     <span className="font-serif text-2xl font-semibold text-ink/20 tnum leading-none">
                       {String(step.index).padStart(2, "0")}
@@ -35,6 +43,8 @@ export default function Roadmap() {
                           ? "green"
                           : step.status === "learning" || step.status === "building"
                           ? "navy"
+                          : step.status === "next"
+                          ? "amber"
                           : "muted"
                       }
                       className="uppercase tracking-[0.12em]"

@@ -187,3 +187,97 @@ export function DegreeSeal({ className }: Props) {
     </svg>
   );
 }
+
+/* ── Research: EffiNIDS 194 -> 97 feature-selection pipeline ── */
+export function EffiNidsSchematic({ className }: Props) {
+  return (
+    <svg
+      viewBox="0 0 880 300"
+      fill="none"
+      className={className}
+      role="img"
+      aria-label="EffiNIDS computation-aware feature selection pipeline reducing UNSW-NB15 from 194 features to 97 features"
+    >
+      {/* Registration corners */}
+      <g stroke={NAVY} strokeWidth="1" opacity="0.35">
+        <path d="M18 28V18H28M862 28V18H852M18 272V282H28M862 272V282H852" />
+      </g>
+
+      {/* Pipeline baseline traces */}
+      <g stroke={GRAY} strokeWidth="1.2">
+        <path d="M236 146H312" />
+        <path d="M536 146H606" />
+      </g>
+      <g
+        stroke={NAVY}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeDasharray="4 10"
+        opacity="0.75"
+        className="blueprint-dash"
+      >
+        <path d="M236 146H312" />
+        <path d="M536 146H606" />
+      </g>
+
+      {/* Stage 1: UNSW-NB15 Input */}
+      <g transform="translate(46, 62)">
+        <rect width="190" height="168" rx="3" fill={PAPER} stroke={NAVY} strokeWidth="1.2" opacity="0.85" />
+        <path d="M0 34H190" stroke={GRAY} strokeWidth="1" />
+        <text x="16" y="21" fill={NAVY} style={mono} fontSize="10" fontWeight="600">01 · INPUT TELEMETRY</text>
+        <text x="16" y="66" fill="#14171A" fontFamily="var(--font-serif)" fontSize="22" fontWeight="600">UNSW-NB15</text>
+        <text x="16" y="92" fill={FAINT} style={mono} fontSize="10">BASELINE DIMENSION</text>
+        <text x="16" y="128" fill={NAVY} fontFamily="var(--font-serif)" fontSize="34" fontWeight="700">194</text>
+        <text x="78" y="128" fill={FAINT} style={mono} fontSize="10">FEATURES</text>
+        <rect x="16" y="144" width="158" height="6" fill="#E3E3DE" />
+        <rect x="16" y="144" width="158" height="6" fill={NAVY} opacity="0.45" />
+      </g>
+
+      {/* Stage 2: Selectors */}
+      <g transform="translate(312, 48)">
+        <rect width="224" height="196" rx="3" fill="#FFFFFF" stroke={NAVY} strokeWidth="1.4" />
+        <path d="M0 34H224" stroke={GRAY} strokeWidth="1" />
+        <text x="16" y="21" fill={NAVY} style={mono} fontSize="10" fontWeight="600">02 · FEATURE SELECTION</text>
+
+        <rect x="16" y="50" width="192" height="46" rx="2" fill="#EDF2F7" stroke={NAVY} strokeOpacity="0.3" />
+        <text x="28" y="70" fill="#14171A" fontFamily="var(--font-sans)" fontSize="13" fontWeight="600">Mutual Information (MI)</text>
+        <text x="28" y="86" fill={FAINT} style={mono} fontSize="9">NON-LINEAR DEPENDENCY RANK</text>
+
+        <rect x="16" y="108" width="192" height="46" rx="2" fill="#EDF2F7" stroke={NAVY} strokeOpacity="0.3" />
+        <text x="28" y="128" fill="#14171A" fontFamily="var(--font-sans)" fontSize="13" fontWeight="600">Random Forest (RF)</text>
+        <text x="28" y="144" fill={FAINT} style={mono} fontSize="9">ENSEMBLE IMPORTANCE RANK</text>
+
+        <text x="112" y="180" textAnchor="middle" fill={NAVY} style={mono} fontSize="10" fontWeight="600">50% DIMENSIONALITY CUT</text>
+      </g>
+
+      {/* Stage 3: Reduced Vector + Evaluation */}
+      <g transform="translate(606, 62)">
+        <rect width="232" height="168" rx="3" fill={PAPER} stroke={NAVY} strokeWidth="1.2" opacity="0.85" />
+        <path d="M0 34H232" stroke={GRAY} strokeWidth="1" />
+        <text x="16" y="21" fill={NAVY} style={mono} fontSize="10" fontWeight="600">03 · EFFINIDS OUTPUT</text>
+        <text x="16" y="76" fill={NAVY} fontFamily="var(--font-serif)" fontSize="34" fontWeight="700">97</text>
+        <text x="64" y="76" fill={FAINT} style={mono} fontSize="10">SELECTED (-50%)</text>
+        <rect x="16" y="90" width="200" height="6" fill="#E3E3DE" />
+        <rect x="16" y="90" width="100" height="6" fill={NAVY} />
+
+        <g fill={FAINT} style={mono} fontSize="8.5">
+          <text x="16" y="122">· ACCURACY</text>
+          <text x="116" y="122">· F1-SCORE</text>
+          <text x="16" y="144">· MACRO F1</text>
+          <text x="116" y="144">· FALSE-POS RATE</text>
+        </g>
+      </g>
+
+      {/* Junction nodes */}
+      <g fill={PAPER} stroke={NAVY} strokeWidth="1.3">
+        <circle cx="274" cy="146" r="4" />
+        <circle cx="571" cy="146" r="4" />
+      </g>
+
+      {/* Footer note */}
+      <text x="440" y="274" textAnchor="middle" fill={FAINT} style={mono} fontSize="9.5">
+        FIG. R1 — IEEE CS BANGLADESH CHAPTER SYMPOSIUM 2026 · EXTENDED ABSTRACT (DEC 4–5, 2026)
+      </text>
+    </svg>
+  );
+}

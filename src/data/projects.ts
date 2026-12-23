@@ -1,5 +1,12 @@
 export type ProjectStatus = "completed" | "in-progress" | "planned";
-export type ProjectCategory = "web" | "mobile" | "software" | "cloud" | "systems" | "coming-next";
+export type ProjectCategory =
+  | "web"
+  | "mobile"
+  | "software"
+  | "cloud"
+  | "systems"
+  | "research"
+  | "coming-next";
 
 export type Project = {
   slug: string;
@@ -10,6 +17,8 @@ export type Project = {
   description: string;
   tech: string[];
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   links?: {
     github?: string;
     live?: string;
@@ -27,6 +36,33 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "effinids",
+    title: "EffiNIDS — Network Intrusion Detection Research",
+    subtitle: "IEEE CS Bangladesh Chapter Symposium 2026 · Extended Abstract",
+    category: "research",
+    status: "completed",
+    year: "Dec 2026",
+    role: "Co-author (Md. Azmayen, Nusrath Saqi, Sayeed Ibne Saif)",
+    description:
+      "A computation-aware feature selection study on the UNSW-NB15 benchmark, cutting dimensionality by 50% (194 to 97 features) using Mutual Information and Random Forest selectors for high-performance intrusion detection.",
+    tech: [
+      "Python",
+      "Scikit-learn",
+      "UNSW-NB15",
+      "Mutual Information",
+      "Random Forest",
+      "Network Security",
+    ],
+    writeup: {
+      challenge:
+        "Modern network intrusion detection systems (NIDS) ingest high-dimensional traffic telemetry — 194 engineered and encoded features on UNSW-NB15 — creating heavy training and inference overhead that complicates deployment on resource-constrained network nodes.",
+      approach:
+        "Evaluated computation-aware feature selection pipelines on the UNSW-NB15 dataset, systematically benchmarking the full 194-feature baseline against Mutual Information and Random Forest feature selectors compressed to 97 features (a 50% dimensionality reduction).",
+      result:
+        "Accepted and presented as an Extended Abstract at the IEEE Computer Society Bangladesh Chapter Symposium 2026 (Dec 4–5, 2026), demonstrating trade-offs across accuracy, F1-score, macro F1-score, and false-positive rate while halving input dimensionality.",
+    },
+  },
+  {
     slug: "glowbee-skincare",
     title: "Glowbee Skincare",
     subtitle: "Client e-commerce platform",
@@ -36,8 +72,19 @@ export const projects: Project[] = [
     role: "Sole developer & site manager",
     description:
       "A complete e-commerce platform developed for a skincare brand — product management, conversion-focused pages and ongoing operations.",
-    tech: ["WordPress", "WooCommerce", "PHP", "MySQL", "CSS", "JavaScript"],
-    image: "/projects/glowbee.png",
+    tech: [
+      "WordPress",
+      "WooCommerce",
+      "PHP",
+      "MySQL",
+      "CSS",
+      "JavaScript",
+      "SEO",
+      "Google Analytics",
+    ],
+    image: "/projects/glowbee.webp",
+    imageWidth: 1024,
+    imageHeight: 487,
     links: {
       live: "https://glowbeeskincare.com",
     },
@@ -48,7 +95,7 @@ export const projects: Project[] = [
       approach:
         "Built the storefront on WordPress and WooCommerce for sustainability for a non-technical team, with full product management and a responsive, conversion-focused layout. Ownership then continued across SEO, Google Analytics instrumentation, page-speed tuning and merchandising support.",
       result:
-        "The store ran as the brand's primary sales channel for over three years of continuous development, with product listings, promotions and site configuration managed in-house by the client.",
+        "The store ran as the brand's primary sales channel from February 2023 through May 2026, with product listings, promotions and site configuration managed reliably alongside ongoing performance tuning.",
     },
   },
   {
@@ -62,7 +109,9 @@ export const projects: Project[] = [
     description:
       "Official organizational website for the IEEE Premier University Student Branch, designed and built for the 2025 session.",
     tech: ["HTML", "Tailwind CSS", "JavaScript", "Frontend Design"],
-    image: "/projects/ieeepusb.png",
+    image: "/projects/ieeepusb.webp",
+    imageWidth: 1024,
+    imageHeight: 505,
     links: {
       live: "https://ieeepusb.org",
     },
@@ -72,7 +121,7 @@ export const projects: Project[] = [
       approach:
         "Designed and developed the frontend as Additional Webmaster, keeping the markup lean and Tailwind-based so future boards can extend it without a framework learning curve.",
       result:
-        "Shipped as the official site of the branch, standing alongside my 2025 tenure as Additional Webmaster and later Chairperson.",
+        "Shipped as the official site of the branch, standing alongside my 2025 tenure as Additional Webmaster and General Secretary, and 2026 tenure as Chairperson.",
     },
   },
   {
@@ -86,7 +135,9 @@ export const projects: Project[] = [
     description:
       "A self-built platform offering practical online utilities for PC users alongside technology writing, developed from scratch in Laravel.",
     tech: ["Laravel", "PHP", "Tailwind CSS", "MySQL"],
-    image: "/projects/gadgetexa.png",
+    image: "/projects/gadgetexa.webp",
+    imageWidth: 1024,
+    imageHeight: 486,
     links: {
       live: "https://labs.gadgetexa.com",
     },
@@ -110,7 +161,9 @@ export const projects: Project[] = [
     description:
       "A laundry management system and POS dashboard for a Qatar-based client — order tracking, customer records and financial reporting.",
     tech: ["Laravel", "PHP", "Tailwind CSS", "MySQL", "POS"],
-    image: "/projects/amazinglaundry.png",
+    image: "/projects/amazinglaundry.webp",
+    imageWidth: 1024,
+    imageHeight: 505,
     links: {
       live: "https://amazinglaundryapp.com/",
     },
@@ -135,7 +188,9 @@ export const projects: Project[] = [
     description:
       "A platform connecting verified livelihood needs with small-scale capital — worker profiles, capital deployment tracking and asset delivery management, with AI-assisted matching.",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "AI"],
-    image: "/projects/jibika.png",
+    image: "/projects/jibika.webp",
+    imageWidth: 1024,
+    imageHeight: 578,
     links: {
       live: "https://jibika.vercel.app/",
     },
@@ -160,7 +215,9 @@ export const projects: Project[] = [
     description:
       "An income and expense tracker managing finances across multiple accounts — real-time dashboard, 6-month trends, balances and monthly cost estimation.",
     tech: ["Laravel", "PHP", "MySQL", "Tailwind CSS", "Chart.js"],
-    image: "/projects/inex-tracker.png",
+    image: "/projects/inex-tracker.webp",
+    imageWidth: 1024,
+    imageHeight: 511,
     writeup: {
       challenge:
         "Money was split across bKash, Upay and Payoneer accounts with no single view of balance, burn rate or trend — reconciling by memory each month.",
@@ -181,7 +238,9 @@ export const projects: Project[] = [
     description:
       "A smart multi-room air-conditioning energy platform — live room monitoring, occupancy detection, automated control, cost savings and CO2e analytics.",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
-    image: "/projects/smartcool.png",
+    image: "/projects/smartcool.webp",
+    imageWidth: 1024,
+    imageHeight: 510,
     links: {
       live: "https://smartcool.vercel.app/",
       github: "https://github.com/sisayeedcse/SmartCool",

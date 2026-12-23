@@ -16,7 +16,8 @@ export const cloudJourney: JourneyStep[] = [
     title: "Linux & Systems",
     subtitle: "Foundation",
     status: "completed",
-    description: "Command line fluency, shell scripting, file systems and system administration fundamentals.",
+    description:
+      "Command line fluency, shell scripting, file systems and system administration fundamentals.",
   },
   {
     id: "networking",
@@ -24,7 +25,8 @@ export const cloudJourney: JourneyStep[] = [
     title: "Networking",
     subtitle: "Fundamentals",
     status: "completed",
-    description: "TCP/IP, DNS, HTTP, network layers, routing concepts and network security basics. Coursera certified.",
+    description:
+      "TCP/IP, DNS, HTTP, network layers, routing concepts and network security basics. Coursera certified.",
   },
   {
     id: "cloud-fundamentals",
@@ -32,7 +34,8 @@ export const cloudJourney: JourneyStep[] = [
     title: "Cloud Fundamentals",
     subtitle: "Core Concepts",
     status: "learning",
-    description: "Cloud computing models (IaaS, PaaS, SaaS), deployment models, core service categories and cloud economics.",
+    description:
+      "Cloud computing models (IaaS, PaaS, SaaS), deployment models, core service categories and cloud economics.",
   },
   {
     id: "cloud-provider",
@@ -40,7 +43,8 @@ export const cloudJourney: JourneyStep[] = [
     title: "AWS / Azure / GCP",
     subtitle: "Hands-on Cloud",
     status: "building",
-    description: "Practical cloud platform skills — compute, storage, networking, IAM and cost management.",
+    description:
+      "Practical cloud platform skills — compute, storage, networking, IAM and cost management.",
   },
   {
     id: "iac",
@@ -48,23 +52,26 @@ export const cloudJourney: JourneyStep[] = [
     title: "Infrastructure as Code",
     subtitle: "Automation",
     status: "next",
-    description: "Terraform, CloudFormation or Pulumi for declarative, version-controlled infrastructure provisioning.",
+    description:
+      "Terraform, CloudFormation or Pulumi for declarative, version-controlled infrastructure provisioning.",
   },
   {
     id: "containers",
     index: 6,
     title: "Containers & Docker",
     subtitle: "Containerization",
-    status: "planned",
-    description: "Docker fundamentals, containerizing applications, Docker Compose and container networking.",
+    status: "building",
+    description:
+      "Dockerfiles, multi-container microservices and container networking — tested hands-on during the Televerse 1.0 hackathon and expanding toward Kubernetes.",
   },
   {
     id: "cicd",
     index: 7,
     title: "CI/CD Pipelines",
     subtitle: "DevOps",
-    status: "planned",
-    description: "GitHub Actions, automated testing, deployment pipelines and release automation.",
+    status: "building",
+    description:
+      "GitHub Actions, automated builds, release automation and microservice CI pipelines applied under Televerse 1.0 hackathon pressure.",
   },
   {
     id: "monitoring",
@@ -72,7 +79,8 @@ export const cloudJourney: JourneyStep[] = [
     title: "Monitoring & Reliability",
     subtitle: "Observability",
     status: "planned",
-    description: "Logging, metrics, alerting and SRE principles using tools like Prometheus, Grafana and CloudWatch.",
+    description:
+      "Logging, metrics, alerting and SRE principles using tools like Prometheus, Grafana and CloudWatch.",
   },
   {
     id: "cloud-projects",
@@ -80,14 +88,15 @@ export const cloudJourney: JourneyStep[] = [
     title: "Cloud Projects",
     subtitle: "Real Work",
     status: "building",
-    description: "Hands-on projects demonstrating end-to-end cloud infrastructure design, deployment and operation.",
+    description:
+      "Hands-on projects demonstrating end-to-end cloud infrastructure design, deployment and operation.",
   },
 ];
 
 export const journeyStatusConfig: Record<JourneyStatus, { label: string; color: string }> = {
-  completed: { label: "Done", color: "text-lime" },
-  learning: { label: "Learning", color: "text-info" },
-  building: { label: "Building", color: "text-sage" },
-  next: { label: "Next", color: "text-warn" },
+  completed: { label: "Done", color: "text-green" },
+  learning: { label: "Learning", color: "text-navy" },
+  building: { label: "Building", color: "text-navy" },
+  next: { label: "Next", color: "text-amber" },
   planned: { label: "Planned", color: "text-faint" },
 };

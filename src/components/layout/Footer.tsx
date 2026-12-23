@@ -6,6 +6,7 @@ import { profile } from "@/data/profile";
 const explore = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
+  { href: "/#research", label: "Research" },
   { href: "/activities", label: "Activities" },
   { href: "/#education", label: "Education" },
   { href: "/#experience", label: "Experience" },
@@ -147,7 +148,7 @@ export default function Footer() {
           Premier University, Chattogram
         </p>
         <p className="font-mono text-[10px] text-faint/90 tracking-[0.14em] uppercase tnum">
-          Chittagong · GMT+6
+          Chattogram · GMT+6
           <span className="mx-2 text-line" aria-hidden="true">·</span>
           Open to opportunities
           <span className="mx-2 text-line" aria-hidden="true">·</span>

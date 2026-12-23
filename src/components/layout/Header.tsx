@@ -9,15 +9,18 @@ import { profile } from "@/data/profile";
 
 const navItems = [
   { href: "/projects", label: "Projects", match: (p: string) => p.startsWith("/projects") },
+  { href: "/#research", label: "Research", match: () => false },
   { href: "/activities", label: "Activities", match: (p: string) => p.startsWith("/activities") },
   // Section anchors never claim the active pill — only page routes do
-  { href: "/#education", label: "Education", match: (p: string) => false },
-  { href: "/#experience", label: "Experience", match: (p: string) => false },
+  { href: "/#education", label: "Education", match: () => false },
+  { href: "/#experience", label: "Experience", match: () => false },
 ];
 
 export default function Header() {
   const pathname = usePathname() || "/";
-  const [open, setOpen] = useState(false);
+  // Tie mobile menu open state to the pathname so navigation closes it without an effect
+  const [openForPath, setOpenForPath] = useState<string | null>(null);
+  const open = openForPath === pathname;
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -27,14 +30,15 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
-
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  const toggleMenu = () => setOpenForPath((cur) => (cur === pathname ? null : pathname));
+  const closeMenu = () => setOpenForPath(null);
 
   return (
     <header
@@ -123,7 +127,7 @@ export default function Header() {
           {/* Mobile toggle */}
           <button
             className="md:hidden p-2 text-dim hover:text-ink rounded-full border border-line bg-raised/70"
-            onClick={() => setOpen((v) => !v)}
+            onClick={toggleMenu}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -147,6 +151,7 @@ export default function Header() {
                 key={href}
                 href={href}
                 role="menuitem"
+                onClick={closeMenu}
                 aria-current={match(pathname) ? "page" : undefined}
                 className={cn(
                   "block px-3 py-3 text-[15px] border-b border-line last:border-0",
@@ -160,6 +165,7 @@ export default function Header() {
               href={profile.resume}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={closeMenu}
               className="block px-3 py-3 text-[15px] text-navy border-t border-line"
             >
               Résumé ↗<span className="sr-only">(opens in a new tab)</span>

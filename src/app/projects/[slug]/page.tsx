@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { getProject, projectIndex, projects } from "@/data/projects";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import FadeIn from "@/components/ui/FadeIn";
+import { EffiNidsSchematic } from "@/components/ui/Schematics";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -21,6 +23,17 @@ export async function generateMetadata({
   return {
     title: `${project.title} — Case study`,
     description: project.description,
+    alternates: {
+      canonical: `/projects/${slug}`,
+    },
+    openGraph: {
+      title: `${project.title} — Case study`,
+      description: project.description,
+      url: `/projects/${slug}`,
+      images: project.image
+        ? [{ url: project.image, alt: `${project.title} — interface` }]
+        : [{ url: "/og-image.png", width: 1200, height: 630, alt: project.title }],
+    },
   };
 }
 
@@ -41,34 +54,38 @@ export default async function ProjectDetailPage({
     { label: "Category", value: project.category },
     { label: "Status", value: project.status },
     ...(project.links?.live
-      ? [{
-          label: "Live",
-          value: (
-            <a
-              href={project.links.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-underline font-sans text-[13px]"
-            >
-              Visit site ↗<span className="sr-only">(opens in a new tab)</span>
-            </a>
-          ),
-        }]
+      ? [
+          {
+            label: "Live",
+            value: (
+              <a
+                href={project.links.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-underline font-sans text-[13px]"
+              >
+                Visit site ↗<span className="sr-only">(opens in a new tab)</span>
+              </a>
+            ),
+          },
+        ]
       : []),
     ...(project.links?.github
-      ? [{
-          label: "Source",
-          value: (
-            <a
-              href={project.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-underline font-sans text-[13px]"
-            >
-              GitHub ↗<span className="sr-only">(opens in a new tab)</span>
-            </a>
-          ),
-        }]
+      ? [
+          {
+            label: "Source",
+            value: (
+              <a
+                href={project.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-underline font-sans text-[13px]"
+              >
+                GitHub ↗<span className="sr-only">(opens in a new tab)</span>
+              </a>
+            ),
+          },
+        ]
       : []),
   ];
 
@@ -96,18 +113,27 @@ export default async function ProjectDetailPage({
       </FadeIn>
 
       {/* Cover */}
-      {project.image && (
+      {project.image ? (
         <FadeIn delay={80}>
           <figure className="mt-10 border border-line bg-raised overflow-hidden p-4 sm:p-6">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={project.image}
               alt={`${project.title} — main interface`}
-              className="w-full max-h-[460px] object-contain"
+              width={project.imageWidth ?? 1024}
+              height={project.imageHeight ?? 512}
+              preload
+              sizes="(max-width: 1120px) 100vw, 1008px"
+              className="w-full h-auto max-h-[460px] object-contain mx-auto"
             />
           </figure>
         </FadeIn>
-      )}
+      ) : project.slug === "effinids" ? (
+        <FadeIn delay={80}>
+          <figure className="mt-10 border border-line bg-raised overflow-hidden p-4 sm:p-8">
+            <EffiNidsSchematic className="w-full h-auto max-h-[340px] mx-auto" />
+          </figure>
+        </FadeIn>
+      ) : null}
 
       {/* Body grid: writeup + meta sidebar */}
       <div className="mt-12 grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-12">

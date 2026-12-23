@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -22,6 +23,17 @@ export async function generateMetadata({
   return {
     title: activity.title,
     description: activity.summary,
+    alternates: {
+      canonical: `/activities/${slug}`,
+    },
+    openGraph: {
+      title: activity.title,
+      description: activity.summary,
+      url: `/activities/${slug}`,
+      images: activity.photos?.[0]
+        ? [{ url: activity.photos[0].src, alt: activity.title }]
+        : [{ url: "/og-image.png", width: 1200, height: 630, alt: activity.title }],
+    },
   };
 }
 
@@ -80,15 +92,20 @@ export default async function ActivityDetailPage({
             {activity.photos.map((photo, i) => (
               <figure
                 key={photo.src}
-                className="border border-line bg-surface overflow-hidden"
+                className="relative h-64 sm:h-80 border border-line bg-surface overflow-hidden"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={photo.src}
                   alt={`${activity.title} — photo ${i + 1}`}
-                  className="w-full h-64 sm:h-80 object-cover"
+                  fill
+                  preload={i === 0}
+                  sizes={
+                    activity.photos && activity.photos.length > 1
+                      ? "(max-width: 640px) 100vw, 520px"
+                      : "(max-width: 1120px) 100vw, 1056px"
+                  }
+                  className="object-cover"
                   style={{ objectPosition: photo.position || "center" }}
-                  loading={i === 0 ? "eager" : "lazy"}
                 />
               </figure>
             ))}

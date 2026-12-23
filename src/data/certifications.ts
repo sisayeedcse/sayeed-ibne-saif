@@ -24,7 +24,7 @@ export const certifications: Certification[] = [
     issuer: "Akamai Technologies via Coursera",
     date: "May 4, 2025",
     tag: "Networking",
-    image: "/certs/network-fundamentals.png",
+    image: "/certs/network-fundamentals.webp",
     verifyUrl: "https://coursera.org/verify/4VUPOC8415V4",
   },
   {
@@ -33,7 +33,7 @@ export const certifications: Certification[] = [
     issuer: "IBM via Coursera",
     date: "May 10, 2025",
     tag: "Linux & Shell",
-    image: "/certs/hands-on-linux.png",
+    image: "/certs/hands-on-linux.webp",
     verifyUrl: "https://coursera.org/verify/Y6IZZQ9SL7II",
   },
   {
@@ -62,7 +62,7 @@ export const certifications: Certification[] = [
     issuer: "FutureNation · Creative IT Institute",
     date: "December 8, 2024",
     tag: "Mobile",
-    image: "/certs/app-development-kotlin.png",
+    image: "/certs/app-development-kotlin.webp",
   },
   {
     id: "hack-the-code-challenge",
@@ -70,6 +70,6 @@ export const certifications: Certification[] = [
     issuer: "Reply · Team QuantumX · Position 164",
     date: "March 12, 2025",
     tag: "Competition",
-    image: "/certs/hack-the-code-challenge.png",
+    image: "/certs/hack-the-code-challenge.webp",
   },
 ];

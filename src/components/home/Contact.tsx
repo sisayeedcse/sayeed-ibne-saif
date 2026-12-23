@@ -32,18 +32,18 @@ export default function Contact() {
   return (
     <section id="contact" className="rule" aria-label="Contact">
       <div className="max-w-[1120px] mx-auto px-5 sm:px-8 py-16 sm:py-24 relative">
-        <TerminalPlate className="absolute right-4 -top-12 xl:top-6 w-[116px] sm:w-[140px] xl:w-[250px] h-auto pointer-events-none select-none opacity-40 sm:opacity-50 xl:opacity-90" />
-        <FadeIn>
+        <TerminalPlate className="absolute right-6 -top-10 xl:-top-6 w-[116px] sm:w-[140px] xl:w-[210px] h-auto pointer-events-none select-none opacity-35 sm:opacity-45 xl:opacity-60" />
+        <FadeIn className="relative">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-10 lg:gap-24">
             <div>
-              <p className="eyebrow mb-5">07 · Contact</p>
+              <p className="eyebrow mb-5">08 · Contact</p>
               <h2 className="display text-[1.9rem] sm:text-4xl font-semibold leading-tight">
                 Open to the right first role.
               </h2>
               <p className="mt-5 text-base text-dim leading-relaxed max-w-md">
-                I'm looking for roles where I can learn from real systems — cloud and
+                I&rsquo;m looking for roles where I can learn from real systems — cloud and
                 infrastructure internships, junior DevOps or operations work, or
-                freelance software projects. If that's on your team or if you have a
+                freelance software projects. If that&rsquo;s on your team or if you have a
                 project, write to me.
               </p>
               <p className="mt-4 text-sm text-faint flex items-center gap-2">

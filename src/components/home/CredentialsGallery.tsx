@@ -1,7 +1,18 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Award, Network, Terminal, Command, Code, Smartphone, Flag } from "lucide-react";
+import Image from "next/image";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Award,
+  Network,
+  Terminal,
+  Command,
+  Code,
+  Smartphone,
+  Flag,
+} from "lucide-react";
 import type { ComponentType } from "react";
 import { certifications } from "@/data/certifications";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -86,21 +97,27 @@ export default function CredentialsGallery() {
                     aria-hidden={i < index || i >= index + perView}
                   >
                     <div className="h-full border border-line bg-surface rounded-sm group card-lift flex flex-col">
-                      {/* Certificate plate — full document, letterboxed */}
+                      {/* Certificate plate — full document, uniform height */}
                       <a
                         href={cert.verifyUrl ?? cert.image}
                         target={cert.verifyUrl ? "_blank" : undefined}
                         rel={cert.verifyUrl ? "noopener noreferrer" : undefined}
                         className="block border-b border-line bg-raised p-4 sm:p-5"
-                        aria-label={cert.verifyUrl ? `Verify ${cert.name} (opens in a new tab)` : `${cert.name} — image`}
+                        aria-label={
+                          cert.verifyUrl
+                            ? `Verify ${cert.name} (opens in a new tab)`
+                            : `${cert.name} — image`
+                        }
                       >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={cert.image}
-                          alt={`${cert.name} certificate`}
-                          className="w-full max-h-[220px] object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-                          loading="lazy"
-                        />
+                        <div className="relative w-full h-[210px] sm:h-[220px]">
+                          <Image
+                            src={cert.image}
+                            alt={`${cert.name} certificate`}
+                            fill
+                            sizes="(max-width: 1024px) 92vw, 480px"
+                            className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                          />
+                        </div>
                       </a>
 
                       {/* Ledger row */}

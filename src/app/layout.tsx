@@ -35,20 +35,40 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600"],
 });
 
+const SITE_URL = "https://sayeed-ibne-saif.vercel.app";
+const SITE_TITLE = "Sayeed Ibne Saif — Cloud & Infrastructure Engineer";
+const SITE_DESCRIPTION =
+  "Portfolio, case studies, and IEEE research of Sayeed Ibne Saif — final-year CSE student building from software delivery toward cloud and infrastructure engineering. Linux, networking, Docker, CI/CD, and full-stack systems.";
+
 /* ── Metadata ───────────────────────────────── */
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sayeedibnesaif.com"), // Update with real domain
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Sayeed Ibne Saif — Cloud & Infrastructure Engineer",
+    default: SITE_TITLE,
     template: "%s — Sayeed Ibne Saif",
   },
-  description:
-    "Portfolio and case studies of Sayeed Ibne Saif — final-year CSE student building from software foundations toward cloud and infrastructure engineering. Linux, networking, full-stack delivery.",
+  description: SITE_DESCRIPTION,
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://sayeedibnesaif.com",
+    url: SITE_URL,
     siteName: "Sayeed Ibne Saif",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Sayeed Ibne Saif — Cloud & Infrastructure Engineer Portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/og-image.png"],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
   icons: {
@@ -73,7 +93,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${sourceSerif.variable} ${inter.variable} ${jetbrainsMono.variable} ${playfair.variable}`}>
+    <html
+      lang="en"
+      className={`${sourceSerif.variable} ${inter.variable} ${jetbrainsMono.variable} ${playfair.variable}`}
+    >
       <body className="bg-paper text-dim font-sans antialiased min-h-screen">
         <CursorSpotlight />
         <a

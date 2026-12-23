@@ -1,5 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { projects } from "@/data/projects";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Tag from "@/components/ui/Tag";
@@ -32,14 +32,16 @@ export default function FeaturedWork() {
                 <div className="flex flex-col sm:flex-row">
                   {/* Thumbnail */}
                   {project.image && (
-                    <div className="sm:w-[360px] shrink-0 border-b sm:border-b-0 sm:border-r border-line bg-raised p-4 sm:p-5 flex items-center h-44 sm:h-auto">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={project.image}
-                        alt={`${project.title} — interface`}
-                        className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-                        loading="lazy"
-                      />
+                    <div className="sm:w-[360px] shrink-0 border-b sm:border-b-0 sm:border-r border-line bg-raised p-4 sm:p-5 flex items-center justify-center">
+                      <div className="relative w-full aspect-[16/9]">
+                        <Image
+                          src={project.image}
+                          alt={`${project.title} — interface`}
+                          fill
+                          sizes="(max-width: 640px) 100vw, 320px"
+                          className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                        />
+                      </div>
                     </div>
                   )}
 

@@ -14,5 +14,5 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/sisayeedofficial/",
     github: "https://github.com/sisayeedcse",
   },
-  resume: "https://drive.google.com/file/d/1ggWVib3PFIYytDi2yUrnP2tg2rseXQlS/view?usp=sharing",
+  resume: "/Sayeed-Ibne-Saif-CV-Dec-2026.pdf",
 } as const;

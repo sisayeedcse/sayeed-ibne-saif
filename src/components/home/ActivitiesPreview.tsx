@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { activities } from "@/data/activities";
@@ -31,15 +32,15 @@ export default function ActivitiesPreview() {
                 aria-label={`Read the full notes: ${activity.title}`}
               >
                 {activity.photos?.[0] && (
-                  <div className="h-44 overflow-hidden border-b border-line">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                  <div className="relative h-44 overflow-hidden border-b border-line bg-raised">
+                    <Image
                       src={activity.photos[0].src}
                       alt=""
                       aria-hidden="true"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 350px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       style={{ objectPosition: activity.photos[0].position || "center" }}
-                      loading="lazy"
                     />
                   </div>
                 )}
@@ -55,7 +56,7 @@ export default function ActivitiesPreview() {
                     {activity.summary}
                   </p>
                   <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10.5px] tracking-[0.1em] uppercase text-faint group-hover:text-navy transition-colors">
-                    Full notes & photos
+                    Full notes &amp; photos
                     <ArrowRight
                       size={12}
                       aria-hidden="true"

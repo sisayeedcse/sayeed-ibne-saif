@@ -1,8 +1,9 @@
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 interface SectionHeaderProps {
   eyebrow?: string;
-  index?: string;          // e.g. "01" editorial numbering
+  index?: string; // e.g. "01" editorial numbering
   heading: string;
   subheading?: string;
   action?: { href: string; label: string; external?: boolean };
@@ -38,12 +39,12 @@ export default function SectionHeader({
               {action.label} <span aria-hidden="true">↗</span>
             </a>
           ) : (
-            <a
+            <Link
               href={action.href}
               className="font-mono text-[11px] tracking-[0.08em] uppercase text-faint hover:text-navy transition-colors whitespace-nowrap"
             >
               {action.label} <span aria-hidden="true">→</span>
-            </a>
+            </Link>
           ))}
       </div>
 
