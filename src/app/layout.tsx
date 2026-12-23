@@ -1,17 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Source_Serif_4, Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
+import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import CursorSpotlight from "@/components/ui/CursorSpotlight";
 
 /* ── Fonts ──────────────────────────────────── */
-const sourceSerif = Source_Serif_4({
-  subsets: ["latin"],
+/* Self-hosted to avoid Next.js 16.3 Turbopack next/font/google resolution failures on fresh Vercel builds */
+const sourceSerif = localFont({
+  src: [
+    {
+      path: "./fonts/source-serif-4-normal.woff2",
+      weight: "400 700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/source-serif-4-italic.woff2",
+      weight: "400 700",
+      style: "italic",
+    },
+  ],
   variable: "--font-serif",
   display: "swap",
-  weight: ["400", "600", "700"],
-  style: ["normal", "italic"],
 });
 
 const inter = Inter({
